@@ -1,0 +1,5 @@
+{
+  "name": "Med-Detect",
+  "description": "AI + Blockchain Medicine Authentication System for detecting fake medicines.",
+  "requestFramePermissions": ["camera"]
+}

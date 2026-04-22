@@ -1,0 +1,69 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "User profile information and role.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "name": { "type": "string" },
+        "email": { "type": "string", "format": "email" },
+        "phone": { "type": "string" },
+        "role": { "type": "string", "enum": ["admin", "manufacturer", "user"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "name", "email", "role"]
+    },
+    "Medicine": {
+      "title": "Medicine",
+      "description": "Medicine registration details.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "batchId": { "type": "string" },
+        "manufacturerId": { "type": "string" },
+        "manufacturerName": { "type": "string" },
+        "manufacturerLicense": { "type": "string" },
+        "composition": { "type": "string" },
+        "dosage": { "type": "string" },
+        "mfgDate": { "type": "string" },
+        "expDate": { "type": "string" },
+        "imageUrl": { "type": "string" },
+        "status": { "type": "string", "enum": ["pending", "approved", "rejected"] },
+        "blockchainHash": { "type": "string" },
+        "aiAnalysis": { "type": "object" },
+        "rejectionReason": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "batchId", "manufacturerId", "status"]
+    },
+    "Scan": {
+      "title": "Scan",
+      "description": "User scan history.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "batchId": { "type": "string" },
+        "result": { "type": "string", "enum": ["real", "fake"] },
+        "medicineId": { "type": "string" },
+        "medicineName": { "type": "string" },
+        "timestamp": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "batchId", "result"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "User profiles."
+    },
+    "/medicines/{medicineId}": {
+      "schema": "Medicine",
+      "description": "Medicine records."
+    },
+    "/scans/{scanId}": {
+      "schema": "Scan",
+      "description": "User scan history."
+    }
+  }
+}
